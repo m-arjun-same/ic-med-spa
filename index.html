@@ -96,6 +96,10 @@ header.hd{display:none!important}.gazu-hero{background:#EDEBE8;color:#0E0D0C;fon
 @media(max-width:820px){.gz-nav div{display:none}.gz-nav{justify-content:center}.gz-word{font-size:19vw}.gz-model{width:62vw;height:76%}
 .gz-tag{left:6vw;top:3%}.gz-cta{left:6vw;bottom:5%}.gz-new{display:none}
 .gazu-cats{grid-template-columns:1fr;gap:26px}.gazu-cats a{border-left:0;padding:0}}
+
+.gz-stage{perspective:1200px}
+.gz-model{transition:transform .25s ease-out;will-change:transform;filter:drop-shadow(0 30px 30px #0003)}
+.gz-word{transition:transform .25s ease-out}
 </style>
 <section class="house" id="house-intro">
  <div><div class="lbl" data-rv="up">The House</div><div class="rule"></div></div>
@@ -305,5 +309,16 @@ pin.onclick=null;
 addEventListener('resize',function(){draw(false)})})();
 </script>
 <script src="frontend/js/landing.js"></script>
+
+<script>
+(function(){var st=document.querySelector('.gz-stage');if(!st)return;
+var m=st.querySelector('.gz-model'),b=st.querySelector('.gz-word.back'),f=st.querySelector('.gz-word.front');
+st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();
+var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+m.style.transform='translate(calc(-50% + '+(x*36)+'px),calc(-50% + '+(y*18)+'px)) rotateY('+(x*14)+'deg) rotateX('+(-y*8)+'deg) scale(1.04)';
+b.style.transform='translate(calc(-50% + '+(-x*22)+'px),calc(-50% + '+(-y*10)+'px))';
+f.style.transform='translate(calc(-50% + '+(x*14)+'px),calc(-50% + '+(y*6)+'px))';});
+st.addEventListener('pointerleave',function(){m.style.transform='';b.style.transform='';f.style.transform='';});})();
+</script>
 </body>
 </html>
