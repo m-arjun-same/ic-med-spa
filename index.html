@@ -141,18 +141,31 @@ header.hd{display:none!important}.gazu-hero{background:#EDEBE8;color:#0E0D0C;fon
  </div>
 </section>
 
-<section class="cut" aria-label="The Glow Ritual">
- <div class="cut-bg" style="background-image:url(assets/copper-texture.jpg)"></div>
- <div class="cut-side l" data-rv="up"><div class="lbl" style="color:var(--blush)">The signature</div><h3>Mirror shine in forty minutes.</h3></div>
- <div class="cut-card">
-  <svg class="shape" viewBox="0 0 400 510" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="bottle"><rect width="400" height="510" fill="#fff"/>
-   <path d="M182 92h36v38c0 6 4 10 10 13 14 7 24 20 24 38v214c0 12-10 22-22 22h-60c-12 0-22-10-22-22V181c0-18 10-31 24-38 6-3 10-7 10-13z" fill="#000"/></mask></defs>
-   <rect width="400" height="510" fill="#fff" mask="url(#bottle)"/></svg>
-  <div class="cut-txt"><div class="cut-top"><span>/ IC Med Spa /</span><span>/ The Glow Ritual /</span></div>
-   <div class="cut-bot"><em>More shine starts here.</em><p>A bond-building glow, a cool rinse and a slow facial.</p></div></div>
- </div>
- <div class="cut-side r" data-rv="up" data-d="1"><div class="lbl" style="color:var(--blush)">Add to any service</div><h3>The finish everyone asks about.</h3><a href="#injectables" class="tlink" style="display:inline-block;margin-top:18px;color:#fff">Discover the ritual</a></div>
+<section class="soren">
+ <img class="soren-bg" src="assets/copper-face.jpg" alt="Glow ritual">
+ <div class="soren-veil"></div>
+ <span class="soren-side l">IC MED SPA · GLOW RITUAL</span>
+ <span class="soren-side r">NEW YORK · 2026</span>
+ <h2 class="soren-title">GLOW RITUAL</h2>
+ <a class="soren-play" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" aria-label="Book glow ritual">▶</a>
+ <div class="soren-bl"><small>■ THE SIGNATURE</small><p>In a world filled with<br>temporary beauty</p><span>40 MINUTES · $130–200</span></div>
+ <a class="soren-thumb" href="#menu"><img src="assets/copper-facial.jpg" alt="Facial"><span>EXPLORE →</span></a>
 </section>
+<style>
+.soren{position:relative;min-height:100vh;overflow:hidden;background:#8a8a8d;color:#fff;font-family:'Inter Tight',sans-serif}
+.soren-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) blur(2px) brightness(.82);transform:scale(1.06)}
+.soren-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 42%,transparent 20%,#5558 78%)}
+.soren-title{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:clamp(52px,9vw,132px);letter-spacing:.04em;color:#D8B28A;margin:0;font-weight:700;white-space:nowrap;text-shadow:0 4px 40px #0006}
+.soren-play{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;text-decoration:none;font-size:18px;box-shadow:0 10px 30px #0005}
+.soren-side{position:absolute;top:50%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.3em;opacity:.8}
+.soren-side.l{left:26px;transform:translateY(-50%) rotate(180deg)}.soren-side.r{right:26px;transform:translateY(-50%)}
+.soren-bl{position:absolute;left:6vw;bottom:9%}.soren-bl small{letter-spacing:.24em;font-size:10px;color:#D8B28A}
+.soren-bl p{font-size:clamp(22px,2.6vw,36px);line-height:1.25;margin:12px 0}.soren-bl span{font-size:11px;letter-spacing:.2em;opacity:.8}
+.soren-thumb{position:absolute;right:6vw;bottom:9%;width:190px;color:#fff;text-decoration:none}
+.soren-thumb img{width:100%;height:118px;object-fit:cover;filter:grayscale(.5)}
+.soren-thumb span{font-size:11px;letter-spacing:.2em}
+@media(max-width:700px){.soren-thumb{display:none}.soren-title{font-size:15vw}}
+</style>
 
 <section class="looks">
  <div class="looks-pin">
