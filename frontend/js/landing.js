@@ -49,7 +49,7 @@
   /* ---------- brand introduction ---------- */
   const intro = $('#intro');
   const startCover = () => { const c = $('.cover'); if (c) requestAnimationFrame(() => c.classList.add('go')); };
-  const seen = (() => { try { return sessionStorage.getItem('aurele-intro'); } catch (e) { return null; } })();
+  const seen = (() => { try { return sessionStorage.getItem('ic-intro'); } catch (e) { return null; } })();
   if (!intro || reduce || seen) { if (intro) intro.classList.add('gone'); document.body.classList.remove('locked'); startCover(); }
   else {
     const pct = $('.in-pct', intro);
@@ -57,7 +57,7 @@
     let p = 0; const t0 = performance.now();
     const tick = now => { p = Math.min(100, Math.round((now - t0) / 24)); if (pct) pct.textContent = String(p).padStart(3, '0'); if (p < 100) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
-    setTimeout(() => { intro.classList.add('out'); document.body.classList.remove('locked'); startCover(); try { sessionStorage.setItem('aurele-intro', 1); } catch (e) {} }, 2700);
+    setTimeout(() => { intro.classList.add('out'); document.body.classList.remove('locked'); startCover(); try { sessionStorage.setItem('ic-intro', 1); } catch (e) {} }, 2700);
     setTimeout(() => intro.classList.add('gone'), 4000);
   }
 
