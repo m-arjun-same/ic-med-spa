@@ -70,7 +70,7 @@
       $$('main[data-page]').forEach(m => m.classList.toggle('on', m.dataset.page === id));
       document.title = TITLES[id] || TITLES.home;
       const solo = id === 'coming-soon';
-      $('.ft-wrap').style.display = solo ? 'none' : '';
+      $('.ft-wrap')&&($('.ft-wrap').style.display = solo ? 'none' : '');
       $('.hd').style.display = solo ? 'none' : '';
       $('.seal').classList.toggle('off', solo || id === 'book' || id === '404');
       $$('.hd nav a, .mn-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
