@@ -271,3 +271,4 @@
   show(first, true);
   if (document.fonts) document.fonts.ready.then(() => { measure(); onScroll(); });
 })();
+(function(){var sec=document.querySelector('.looks'),tr=document.querySelector('.looks-track');if(!sec||!tr)return;function f(){if(innerWidth>820){tr.style.transform='';return}var r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/total)),max=tr.scrollWidth-innerWidth+40;tr.style.transform='translateX('+(-p*max)+'px)'}addEventListener('scroll',f,{passive:true});f()})();

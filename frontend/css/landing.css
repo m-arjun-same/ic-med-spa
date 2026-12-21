@@ -725,3 +725,4 @@ main[data-page].on{display:block}
 @media(max-width:820px){.band,.visit{position:relative;clear:both}.band .ph img,.visit .stick img{transform:none!important}.band{margin-bottom:0}.visit .steps{position:static}}
 @media(max-width:820px){.tearfoot{min-height:175svh!important}}
 @media(max-width:820px){.looks-pin{padding:40px 0 10px!important}.band{padding-top:30px!important}}
+@media(max-width:820px){.looks{height:320vh}.looks-pin{position:sticky!important;top:0;height:100svh;overflow:hidden}.looks-track{overflow:visible!important;will-change:transform}}
