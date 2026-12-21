@@ -7,12 +7,12 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PAGES = $$('main[data-page]').map(m => m.dataset.page);
   const TITLES = {
-    home: 'Aurèle — Couture Hair House', house: 'The House — Aurèle', menu: 'The Menu — Aurèle',
-    colour: 'Couture Colour — Aurèle', extensions: 'Invisible Extensions — Aurèle', texture: 'Texture & Curl — Aurèle',
-    bridal: 'Bridal & Editorial — Aurèle', blowout: 'The Blowout Ritual — Aurèle', looks: 'The Looks — Aurèle',
-    journal: 'The Journal — Aurèle', 'journal-copper': 'The Copper Edit — Aurèle Journal', book: 'Reserve — Aurèle',
-    contact: 'Visit the House — Aurèle', faq: 'Questions — Aurèle', privacy: 'Privacy — Aurèle',
-    'coming-soon': 'Coming Soon — Aurèle', '404': 'Page not found — Aurèle'
+    home: 'IC Med Spa — Upper East Side Med Spa', house: 'The House — IC Med Spa', menu: 'The Menu — IC Med Spa',
+    colour: 'Injectables — IC Med Spa', extensions: 'Liquid BBL — IC Med Spa', texture: 'Skin & Laser — IC Med Spa',
+    bridal: 'Head Spa — IC Med Spa', blowout: 'The Glow Ritual — IC Med Spa', looks: 'The Treatments — IC Med Spa',
+    journal: 'The Journal — IC Med Spa', 'journal-copper': 'The Glow Edit — IC Med Spa Journal', book: 'Reserve — IC Med Spa',
+    contact: 'Visit the House — IC Med Spa', faq: 'Questions — IC Med Spa', privacy: 'Privacy — IC Med Spa',
+    'coming-soon': 'Coming Soon — IC Med Spa', '404': 'Page not found — IC Med Spa'
   };
 
   /* ---------- split headings into masked lines / words ---------- */
