@@ -183,6 +183,19 @@
  <path d="M41 38c2 16 5 26 3 36-2 10-13 19-14 29h40c-1-10-12-19-14-29-2-10 1-20 3-36z" fill="url(#tfg)"/>
  <path d="M16 22v14a34 13 0 0 0 68 0V22z" fill="url(#tfg)"/><ellipse cx="50" cy="22" rx="34" ry="13" fill="#d97f45"/>
  <ellipse cx="37" cy="17" rx="12" ry="4" fill="#fff" opacity=".7"/></svg></button>
+ 
+ <div class="tf-maps">
+  <a class="tf-map" data-loc="Manhattan" target="_blank" href="https://www.google.com/maps/search/?api=1&query=IC+Med+Spa+14+E+60th+St+Suite+900+New+York+NY+10022">
+   <iframe loading="lazy" title="Manhattan map" src="https://www.google.com/maps?q=14+E+60th+St+New+York+NY+10022&output=embed"></iframe>
+   <b>Manhattan</b><span>14 E 60th St Suite 900</span></a>
+  <a class="tf-map" data-loc="Brooklyn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=IC+Med+Spa+1414+Sheepshead+Bay+Rd+Brooklyn+NY+11235">
+   <iframe loading="lazy" title="Brooklyn map" src="https://www.google.com/maps?q=1414+Sheepshead+Bay+Rd+Brooklyn+NY+11235&output=embed"></iframe>
+   <b>Brooklyn</b><span>1414 Sheepshead Bay Rd</span></a>
+  <a class="tf-map" data-loc="Staten Island" target="_blank" href="https://www.google.com/maps/search/?api=1&query=IC+Med+Spa+3930+Richmond+Ave+Staten+Island+NY+10312">
+   <iframe loading="lazy" title="Staten Island map" src="https://www.google.com/maps?q=3930+Richmond+Ave+Staten+Island+NY+10312&output=embed"></iframe>
+   <b>Staten Island</b><span>3930 Richmond Ave</span></a>
+ </div>
+ <p class="tf-hint">Drag the pin onto a map — it opens that location</p>
  <div class="tf-brand"><div class="tf-eye">ic med spa</div><div class="tf-word">ic<span>.</span></div></div>
  <div class="tf-foot"><span>© 2026 IC Med Spa</span><span>14 E 60TH ST · NEW YORK</span><a href="tel:+19295591398">+1 929-559-1398</a></div>
 </footer>
@@ -211,6 +224,17 @@
 .tf-foot{position:absolute;bottom:4%;left:0;right:0;display:flex;justify-content:space-between;padding:0 12%;color:#0E0D0C;z-index:2;font-size:14px}
 .tf-foot a{color:#0E0D0C}
 @media(max-width:700px){.tf-col{top:37%}.tf-col.l{left:7%}.tf-col.r{right:7%}.tf-foot{padding:0 7%;font-size:11px}.tf-top{padding:0 7%}}
+
+.tearfoot{min-height:135svh}
+.tf-maps{position:absolute;left:50%;top:70%;transform:translateX(-50%);display:flex;gap:16px;z-index:2;width:min(92vw,980px)}
+.tf-map{flex:1;background:#fff;color:#0E0D0C;border-radius:14px;overflow:hidden;text-decoration:none;box-shadow:0 10px 30px #0002;padding-bottom:12px;text-align:center}
+.tf-map iframe{width:100%;height:150px;border:0;pointer-events:none;display:block}
+.tf-map b{display:block;margin-top:10px;font-family:'Bodoni Moda',serif;font-size:20px}
+.tf-map span{font-size:12px;opacity:.65}
+.tf-map.hot{outline:3px solid #C0612B;transform:translateY(-4px)}
+.tf-hint{position:absolute;left:50%;top:67.5%;transform:translateX(-50%);color:#0E0D0C;opacity:.6;font-size:13px;z-index:2;white-space:nowrap}
+.tf-brand{top:88%}.tf-pin{cursor:grab;touch-action:none}.tf-pin:active{cursor:grabbing}
+@media(max-width:700px){.tf-maps{flex-direction:column;width:86vw;top:66%}.tf-map iframe{height:90px}.tearfoot{min-height:175svh}.tf-brand{top:92%}.tf-hint{top:63.5%}}
 </style>
 <script>
 (function(){var seed=7,root=document.getElementById('tearfoot');
@@ -228,7 +252,19 @@ function flaps(){var h='';[.08,.3,.68,.92].forEach(function(x,k){var i=Math.roun
 h+='<path d="M'+(px-40)+' '+py+'L'+(px+40)+' '+py+'L'+(px+(r()-.5)*40)+' '+(py+dir*len)+'Z" fill="#fff" opacity=".92"/>'});
 fl.innerHTML=h}}
 var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){draw(true);io.disconnect()}},{threshold:.2});io.observe(root);
-document.getElementById('tf-pin').onclick=function(){seed++;draw(true)};
+
+var pin=document.getElementById('tf-pin'),dragging=false,moved=false;
+pin.addEventListener('pointerdown',function(e){dragging=true;moved=false;pin.setPointerCapture(e.pointerId)});
+pin.addEventListener('pointermove',function(e){if(!dragging)return;moved=true;var r=root.getBoundingClientRect();
+pin.style.left=(e.clientX-r.left)+'px';pin.style.top=(e.clientY-r.top)+'px';
+document.querySelectorAll('.tf-map').forEach(function(m){var b=m.getBoundingClientRect();
+m.classList.toggle('hot',e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom)})});
+pin.addEventListener('pointerup',function(e){dragging=false;
+var hit=document.querySelector('.tf-map.hot');
+if(hit){window.open(hit.href,'_blank');hit.classList.remove('hot')}
+else if(!moved){seed++;draw(true)}});
+pin.onclick=null;
+
 addEventListener('resize',function(){draw(false)})})();
 </script>
 <script src="frontend/js/landing.js"></script>
