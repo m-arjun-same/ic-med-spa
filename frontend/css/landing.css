@@ -711,3 +711,5 @@ main[data-page].on{display:block}
 @media(max-width:820px){.looks-pin{position:static;height:auto;padding:70px 0}.looks-track{flex-wrap:wrap;transform:none!important}.look{flex:1 1 42%!important;min-width:0}.looks-bar{display:none}.seal{width:84px;height:84px}}
 
 @media(max-width:820px){.soren h2{font-size:13vw!important}}
+
+@media(max-width:820px){section{overflow-x:clip}img{max-width:100%}.house,.visit,.founder,.menu-grid,.cards,.steps,.reviews-grid{grid-template-columns:1fr!important}.tf-maps{grid-template-columns:1fr!important}h1,h2{overflow-wrap:break-word}}

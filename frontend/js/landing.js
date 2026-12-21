@@ -64,7 +64,7 @@
   /* ---------- router (every page lives in this one file) ---------- */
   const curtain = $('#curtain');
   let current = null;
-  const pageFromHash = () => { const h = decodeURIComponent(location.hash.replace('#', '')); if (!h) return 'home'; return PAGES.includes(h) ? h : (document.getElementById(h) ? null : '404'); };
+  const pageFromHash = () => { const h = decodeURIComponent(location.hash.replace('#', '')); if (!h) return 'home'; return PAGES.includes(h) ? h : (document.getElementById(h) ? null : 'home'); };
   const show = (id, instant) => {
     const swap = () => {
       $$('main[data-page]').forEach(m => m.classList.toggle('on', m.dataset.page === id));
